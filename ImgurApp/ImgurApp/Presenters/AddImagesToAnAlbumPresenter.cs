@@ -8,10 +8,13 @@ namespace ImgurApp.Presenters
         public AddImagesToAnAlbumPresenter()
         { }
 
-        public async Task AddImagesToAlbumAsync(string albumId, string[] imageIds)
+        public async Task AddImagesToAlbumAsync(
+            string albumId,
+            string[] imageIds,
+            string[] deleteHashs)
         {
             ImgurAPI.ImgurContext context = new ImgurAPI.ImgurContext();
-            await context.Album.AddImageToAnAlbum(albumId, imageIds);
+            await context.Album.AddImageToAnAlbum(albumId, imageIds, deleteHashs);
         }
     }
 }

@@ -13,10 +13,9 @@ namespace ImgurApp.Forms
     public partial class ImageUploadForm : Form, IAlbumsView
     {
         private readonly IAlbumsPresenter _albumsPresenter;
-        private readonly IAddImagesToAnAlbumPresenter _addImagesToAnAlbumPresenter;
         private readonly IAlbumCreationPresenter _albumCreationPresenter;
+        private readonly IShareWithCommunityPresenter _shareWithCommunityPresenter;
         private readonly List<ImageUploadModel> _images;
-        private AlbumsModel.Datum[] _albums;
 
         public ImageUploadForm(ImageUploadModel image)
         {
@@ -24,27 +23,28 @@ namespace ImgurApp.Forms
 
             this.titleBox.Text = image.data.title;
             this._images = new List<ImageUploadModel> { image };
+
             this._albumsPresenter = new AlbumsPresenter(this);
             this._albumsPresenter.GetAlbumsAsync();
 
-            this._addImagesToAnAlbumPresenter = new AddImagesToAnAlbumPresenter();
             this._albumCreationPresenter = new AlbumCreationPresenter();
+            this._shareWithCommunityPresenter = new ShareWithCommunityPresenter();
 
-            var imageModel = new ImageItemModel()
+            var item = new ImageItemModel()
             {
                 id = image.data.id,
                 link = image.data.link,
                 title = image.data.title,
                 description = image.data.description,
             };
-            this.imageContainer.Controls.Add(new ImageItemComponent(imageModel));
+            this.imageContainer.Controls.Add(new ImageItemComponent(item));
         }
 
         public void AlbumsLoaded(AlbumsModel.Datum[] response)
         {
-            this._albums = response;
-            this.AlbumComboBox.Items.AddRange(
-                response.Select(x => x.title).ToArray());
+            this.AlbumComboBox.DataSource = response.Select(x => new KeyValueModel(x.title, x.id));
+            this.AlbumComboBox.DisplayMember = "Key";
+            this.AlbumComboBox.ValueMember = "Value";
         }
 
         public void AlbumsWithVoteLoaded(List<AlbumsModelWithVote> response)
@@ -54,31 +54,37 @@ namespace ImgurApp.Forms
 
         private void UploadBtn_Click(object sender, System.EventArgs e)
         {
-            if (uploadToAlbumRadioButton.Checked)
-            {
-                this.AddImagesToAlbum();
-            }
-            else if (uploadToNewAlbumRadioButton.Checked)
-            {
-                this.AddImagesToNewAlbum();
-            }
+            this.AddImagesToAlbum();
+
+            this.ShareWithCommunity();
         }
 
         private void AddImagesToAlbum()
         {
-            var albumId = _albums.FirstOrDefault(x => x.title == AlbumComboBox.Text).id;
-            var ids = this._images.Select(x => x.data.id).ToArray();
-            this._addImagesToAnAlbumPresenter.AddImagesToAlbumAsync(albumId, ids);
-        }
+            var albumId = uploadToAlbumRadioButton.Checked ?
+                this.AlbumComboBox.SelectedValue.ToString() : null;
 
-        private void AddImagesToNewAlbum()
-        {
             var ids = this._images.Select(x => x.data.id).ToArray();
+            var deleteHashes = this._images.Select(x => x.data.deletehash).ToArray();
             AlbumCreationParam param = new AlbumCreationParam(ids)
             {
+                DeleteHashes = deleteHashes,
                 Title = this.titleBox.Text
             };
-            this._albumCreationPresenter.CreateAlbumAsync(param);
+            this._albumCreationPresenter.CreateAlbumAsync(albumId, param);
+        }
+
+        private void ShareWithCommunity()
+        {
+            if (!shareWithCommunityCheckBox.Checked) return;
+
+            var id = this._images[0].data.id;
+            var shareParam = new ShareWithCommunityParam()
+            {
+                IdHash = id,
+                Title = this.titleBox.Text,
+            };
+            this._shareWithCommunityPresenter.ImageShareWithCommunity(shareParam);
         }
     }
 }

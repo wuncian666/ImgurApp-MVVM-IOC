@@ -4,6 +4,6 @@ namespace ImgurApp.Contracts
 {
     public interface IAddImagesToAnAlbumPresenter
     {
-        Task AddImagesToAlbumAsync(string albumId, string[] imageIds);
+        Task AddImagesToAlbumAsync(string albumId, string[] imageIds, string[] deleteHashs);
     }
 }

@@ -121,6 +121,7 @@
     <Compile Include="Contracts\GalleryContract.cs" />
     <Compile Include="Contracts\ImageContract.cs" />
     <Compile Include="Contracts\ImageUpdateContract.cs" />
+    <Compile Include="Contracts\ShareWithCommunityContract.cs" />
     <Compile Include="Contracts\UploadImageContract.cs" />
     <Compile Include="Contracts\VoteContract.cs" />
     <Compile Include="Forms\GalleryDetailForm.cs">
@@ -157,6 +158,7 @@
     <Compile Include="Models\AlbumsModelWithVote.cs" />
     <Compile Include="Models\GalleryDetailModel.cs" />
     <Compile Include="Models\ImageItemModel.cs" />
+    <Compile Include="Models\KeyValueModel.cs" />
     <Compile Include="Models\VoteModel.cs" />
     <Compile Include="Presenters\AlbumCreationPresenter.cs" />
     <Compile Include="Presenters\AlbumsPresenter.cs" />
@@ -172,6 +174,7 @@
     <Compile Include="Presenters\GalleryPresenter.cs" />
     <Compile Include="Presenters\ImageGetPresenter.cs" />
     <Compile Include="Presenters\ImageUploadPresenter.cs" />
+    <Compile Include="Presenters\ShareWithCommunityPresenter.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Utils\Debounce.cs" />

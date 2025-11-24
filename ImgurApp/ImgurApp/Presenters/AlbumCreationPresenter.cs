@@ -13,9 +13,14 @@ namespace ImgurApp.Presenters
             this._context = new ImgurAPI.ImgurContext();
         }
 
-        public Task CreateAlbumAsync(AlbumCreationParam param)
+        public async Task CreateAlbumAsync(string albumId, AlbumCreationParam param)
         {
-            return _context.Album.CreateNewAlbum(param);
+            if (albumId == null)
+            {
+                albumId = (await _context.Album.CreateNewAlbum(param)).data.id;
+            }
+
+            await _context.Album.AddImageToAnAlbum(albumId, param.Ids, param.DeleteHashes);
         }
     }
 }

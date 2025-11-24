@@ -5,6 +5,6 @@ namespace ImgurApp.Contracts
 {
     public interface IAlbumCreationPresenter
     {
-        Task CreateAlbumAsync(AlbumCreationParam param);
+        Task CreateAlbumAsync(string albumId, AlbumCreationParam param);
     }
 }

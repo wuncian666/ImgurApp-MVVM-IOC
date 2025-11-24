@@ -30,7 +30,7 @@
         {
             this.titleBox = new System.Windows.Forms.TextBox();
             this.imageContainer = new System.Windows.Forms.FlowLayoutPanel();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.shareWithCommunityCheckBox = new System.Windows.Forms.CheckBox();
             this.AlbumComboBox = new System.Windows.Forms.ComboBox();
             this.newAlbumTextBox = new System.Windows.Forms.TextBox();
             this.uploadToAlbumRadioButton = new System.Windows.Forms.RadioButton();
@@ -53,15 +53,15 @@
             this.imageContainer.Size = new System.Drawing.Size(638, 748);
             this.imageContainer.TabIndex = 6;
             // 
-            // checkBox1
+            // shareWithCommunityCheckBox
             // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Location = new System.Drawing.Point(716, 60);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(160, 22);
-            this.checkBox1.TabIndex = 7;
-            this.checkBox1.Text = "是否公開到社群";
-            this.checkBox1.UseVisualStyleBackColor = true;
+            this.shareWithCommunityCheckBox.AutoSize = true;
+            this.shareWithCommunityCheckBox.Location = new System.Drawing.Point(716, 60);
+            this.shareWithCommunityCheckBox.Name = "shareWithCommunityCheckBox";
+            this.shareWithCommunityCheckBox.Size = new System.Drawing.Size(160, 22);
+            this.shareWithCommunityCheckBox.TabIndex = 7;
+            this.shareWithCommunityCheckBox.Text = "是否公開到社群";
+            this.shareWithCommunityCheckBox.UseVisualStyleBackColor = true;
             // 
             // AlbumComboBox
             // 
@@ -102,7 +102,7 @@
             // 
             // uploadBtn
             // 
-            this.uploadBtn.Location = new System.Drawing.Point(1144, 705);
+            this.uploadBtn.Location = new System.Drawing.Point(1134, 602);
             this.uploadBtn.Name = "uploadBtn";
             this.uploadBtn.Size = new System.Drawing.Size(75, 23);
             this.uploadBtn.TabIndex = 14;
@@ -120,7 +120,7 @@
             this.Controls.Add(this.uploadToAlbumRadioButton);
             this.Controls.Add(this.newAlbumTextBox);
             this.Controls.Add(this.AlbumComboBox);
-            this.Controls.Add(this.checkBox1);
+            this.Controls.Add(this.shareWithCommunityCheckBox);
             this.Controls.Add(this.imageContainer);
             this.Controls.Add(this.titleBox);
             this.Name = "ImageUploadForm";
@@ -134,7 +134,7 @@
 
         private System.Windows.Forms.TextBox titleBox;
         private System.Windows.Forms.FlowLayoutPanel imageContainer;
-        private System.Windows.Forms.CheckBox checkBox1;
+        private System.Windows.Forms.CheckBox shareWithCommunityCheckBox;
         private System.Windows.Forms.ComboBox AlbumComboBox;
         private System.Windows.Forms.TextBox newAlbumTextBox;
         private System.Windows.Forms.RadioButton uploadToAlbumRadioButton;
